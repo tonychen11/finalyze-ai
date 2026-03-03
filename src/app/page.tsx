@@ -1,36 +1,38 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { AnalysisResult } from '@/types';
+import { AnalysisResult, MultiFileAnalysisResult } from '@/types';
 import UploadScreen from '@/components/UploadScreen';
 import Dashboard from '@/components/Dashboard';
+import TrendDashboard from '@/components/TrendDashboard';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { MOCK_CATEGORY_SPENDING, MOCK_MONTHLY_SPENDING, MOCK_TRANSACTION_COUNT, MOCK_TOTAL_SPENDING } from '@/utils/mockData';
 
 export default function Home() {
+  // Single-file result (legacy path)
   const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
+  // Multi-file result (new path)
+  const [multiResult, setMultiResult] = useState<MultiFileAnalysisResult | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleFileUpload = useCallback(async (file: File) => {
-    if (!file) return;
+  const handleFileUpload = useCallback(async (files: File[]) => {
+    if (!files || files.length === 0) return;
 
     setIsLoading(true);
     setError(null);
     setAnalysisResult(null);
+    setMultiResult(null);
 
     try {
-      // Send the uploaded file to the backend API route for AI analysis.
-      const BACKEND = '/api/analyze';
-      console.log('Uploading file:', {
-        name: file.name,
-        type: file.type,
-        size: file.size,
-        backend: BACKEND
-      });
+      const BACKEND = '/api/analyze-multi';
+
+      console.log(`Uploading ${files.length} file(s) to ${BACKEND}`);
 
       const form = new FormData();
-      form.append('file', file);
+      for (const file of files) {
+        form.append('files', file);
+      }
 
       const resp = await fetch(BACKEND, {
         method: 'POST',
@@ -44,107 +46,52 @@ export default function Home() {
 
       const json = await resp.json();
 
-      // Helper function to extract top category
-      const getTopCategory = (categorySpending: any[]) => {
-        if (!Array.isArray(categorySpending) || categorySpending.length === 0) {
-          return null;
-        }
-        return categorySpending.reduce((max, cat) => 
-          (cat.value > max.value) ? cat : max
-        );
-      };
-
-      // If the server returned a mocked response (no API key) show it in a simple way.
-      if (json.mocked === true) {
-        console.log('Using mocked response (no API key configured)');
-        const categorySpending = json.categorySpending || MOCK_CATEGORY_SPENDING;
-        const monthlySpending = json.monthlySpending || MOCK_MONTHLY_SPENDING;
-        const dailySpending = json.dailySpending || [];
-        const weeklySpending = json.weeklySpending || [];
-        const topCategory = getTopCategory(categorySpending);
-        const transactionCount = json.transactionCount || MOCK_TRANSACTION_COUNT;
-        const totalSpending = json.totalSpending || MOCK_TOTAL_SPENDING; // Use CSV total if available
-
-        setAnalysisResult({
-          categorySpending,
-          monthlySpending,
-          dailySpending,
-          weeklySpending,
-          topCategory,
-          aiSummary: {
-            summary: json.summary || 'Mocked summary',
-            insights: json.insights || [],
-            recommendations: json.recommendations || [],
+      // Multi-file response shape
+      if (json.perFile) {
+        const multiFileResult: MultiFileAnalysisResult = {
+          perFile: json.perFile,
+          combinedCategorySpending: json.combinedCategorySpending || [],
+          combinedCategorizedTransactions: json.combinedCategorizedTransactions || {},
+          categoryTrends: json.categoryTrends || [],
+          combinedMonthlySpending: json.combinedMonthlySpending || [],
+          trendSummary: json.trendSummary || {
+            summary: '',
+            insights: [],
+            recommendations: [],
           },
-          totalSpending,
-          transactionCount,
-        });
-      } else if (json.mocked === false) {
-        // Real API was called (mocked explicitly false)
-        const parsed = json.parsed;
-        
-        if (!parsed) {
-          // Real API call but no valid response
-          setError('API returned no valid data. Check server logs for details.');
-          console.error('Gemini API returned invalid response:', json);
-          return;
-        }
-
-        const aiSummary = {
-          summary: parsed.summary || 'No summary available.',
-          insights: parsed.insights || [],
-          recommendations: parsed.recommendations || [],
+          totalSpending: json.totalSpending || 0,
+          transactionCount: json.transactionCount || 0,
+          periodLabels: json.periodLabels || [],
+        };
+        setMultiResult(multiFileResult);
+        console.log('Multi-file analysis complete:', multiFileResult.perFile.length, 'periods');
+      } else {
+        // Fallback: single-file legacy response (shouldn't happen with multi endpoint)
+        const getTopCategory = (categorySpending: any[]) => {
+          if (!Array.isArray(categorySpending) || categorySpending.length === 0) return null;
+          return categorySpending.reduce((max, cat) => (cat.value > max.value) ? cat : max);
         };
 
-        const categorySpending = parsed.categorySpending || MOCK_CATEGORY_SPENDING;
-        const monthlySpending = json.monthlySpending || MOCK_MONTHLY_SPENDING; // From CSV parsing
-        const dailySpending = json.dailySpending || [];
-        const weeklySpending = json.weeklySpending || [];
-        const topCategory = getTopCategory(categorySpending);
-        const transactionCount = json.transactionCount || MOCK_TRANSACTION_COUNT;
-        const totalSpending = json.totalSpending || 0; // Use exact CSV total, not calculated from categories
-
-        setAnalysisResult({
-          categorySpending,
-          monthlySpending,
-          dailySpending,
-          weeklySpending,
-          topCategory,
-          aiSummary,
-          totalSpending,
-          transactionCount,
-        });
-        console.log('Successfully received real AI analysis:', parsed);
-      } else {
-        // Backward compatibility: if mocked flag not set, try to use parsed data
-        const parsed = json.parsed || json.raw || {};
-
-        const aiSummary = {
-          summary: parsed.summary || parsed.summary_text || 'AI returned no summary.',
-          insights: parsed.insights || parsed.recommendations || [],
-          recommendations: parsed.recommendations || [],
-        } as any;
-
-        const categorySpending = parsed.categorySpending || MOCK_CATEGORY_SPENDING;
+        const parsed = json.parsed || {};
+        const categorySpending = parsed.categorySpending || json.categorySpending || MOCK_CATEGORY_SPENDING;
         const monthlySpending = json.monthlySpending || MOCK_MONTHLY_SPENDING;
-        const dailySpending = json.dailySpending || [];
-        const weeklySpending = json.weeklySpending || [];
-        const topCategory = getTopCategory(categorySpending);
-        const transactionCount = json.transactionCount || MOCK_TRANSACTION_COUNT;
-        const totalSpending = json.totalSpending || MOCK_TOTAL_SPENDING; // Use CSV total if available
 
         setAnalysisResult({
           categorySpending,
+          categorizedTransactions: parsed.categorizedTransactions || json.categorizedTransactions || {},
           monthlySpending,
-          dailySpending,
-          weeklySpending,
-          topCategory,
-          aiSummary,
-          totalSpending,
-          transactionCount,
+          dailySpending: json.dailySpending || [],
+          weeklySpending: json.weeklySpending || [],
+          topCategory: getTopCategory(categorySpending),
+          aiSummary: {
+            summary: parsed.summary || json.summary || 'No summary available.',
+            insights: parsed.insights || json.insights || [],
+            recommendations: parsed.recommendations || json.recommendations || [],
+          },
+          totalSpending: json.totalSpending || MOCK_TOTAL_SPENDING,
+          transactionCount: json.transactionCount || MOCK_TRANSACTION_COUNT,
         });
       }
-
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : String(err);
       setError(`Error: ${errorMessage}`);
@@ -156,6 +103,7 @@ export default function Home() {
   
   const handleReset = useCallback(() => {
     setAnalysisResult(null);
+    setMultiResult(null);
     setError(null);
   }, []);
 
@@ -169,11 +117,13 @@ export default function Home() {
           Finalyze <span className="text-blue-600 dark:text-blue-400">AI</span>
         </h1>
         <p className="text-slate-600 dark:text-slate-400 mt-2 text-xl">
-          Upload your bank statement to get AI-powered insights.
+          Upload your bank statements to get AI-powered insights.
         </p>
       </header>
       <main className="w-full max-w-7xl mx-auto flex-grow">
-        {analysisResult ? (
+        {multiResult ? (
+          <TrendDashboard result={multiResult} onReset={handleReset} />
+        ) : analysisResult ? (
           <Dashboard result={analysisResult} onReset={handleReset} />
         ) : (
           <UploadScreen onFileUpload={handleFileUpload} isLoading={isLoading} error={error} />

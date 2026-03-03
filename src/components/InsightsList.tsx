@@ -6,9 +6,10 @@ interface InsightsListProps {
   title: string;
   items: string[];
   type: 'insight' | 'recommendation';
+  onAskAbout?: (text: string) => void;
 }
 
-const InsightsList: React.FC<InsightsListProps> = ({ title, items, type }) => {
+const InsightsList: React.FC<InsightsListProps> = ({ title, items, type, onAskAbout }) => {
     const [isExpanded, setIsExpanded] = useState(false);
     
     const icon = type === 'insight' 
@@ -81,7 +82,37 @@ const InsightsList: React.FC<InsightsListProps> = ({ title, items, type }) => {
                             }}>
                                {icon}
                             </div>
-                            <span style={{ fontSize: '15px', lineHeight: '1.6' }} className="text-slate-600 dark:text-slate-300">{item}</span>
+                            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                              <span style={{ fontSize: '15px', lineHeight: '1.6' }} className="text-slate-600 dark:text-slate-300">{item}</span>
+                              {onAskAbout && (
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onAskAbout(item);
+                                  }}
+                                  style={{
+                                    padding: '4px 10px',
+                                    fontSize: '12px',
+                                    fontWeight: '500',
+                                    borderRadius: '6px',
+                                    border: 'none',
+                                    backgroundColor: 'rgba(37, 99, 235, 0.08)',
+                                    color: '#2563eb',
+                                    cursor: 'pointer',
+                                    transition: 'all 0.15s ease',
+                                    alignSelf: 'flex-start',
+                                  }}
+                                  onMouseEnter={(e) => {
+                                    e.currentTarget.style.backgroundColor = 'rgba(37, 99, 235, 0.15)';
+                                  }}
+                                  onMouseLeave={(e) => {
+                                    e.currentTarget.style.backgroundColor = 'rgba(37, 99, 235, 0.08)';
+                                  }}
+                                >
+                                  💬 Ask AI
+                                </button>
+                              )}
+                            </div>
                         </li>
                     ))}
                 </ul>

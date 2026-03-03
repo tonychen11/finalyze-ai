@@ -7,8 +7,9 @@ interface AnalysisProgressProps {
 }
 
 const steps = [
-  { label: 'Uploading file...', icon: '📤', description: 'Securely transferring your data' },
-  { label: 'Analyzing with AI...', icon: '🤖', description: 'Categorizing your spending' },
+  { label: 'Uploading files...', icon: '📤', description: 'Securely transferring your data' },
+  { label: 'Analyzing with AI...', icon: '🤖', description: 'Categorizing spending across periods' },
+  { label: 'Synthesizing trends...', icon: '📊', description: 'Detecting patterns across your statements' },
 ];
 
 const AnalysisProgress: React.FC<AnalysisProgressProps> = ({ isLoading }) => {
@@ -32,10 +33,13 @@ const AnalysisProgress: React.FC<AnalysisProgressProps> = ({ isLoading }) => {
       progressRef.current = 0;
     }
 
-    // Switch step after 3 seconds
-    const stepTimeout = setTimeout(() => {
+    // Switch steps at timed intervals
+    const stepTimeout1 = setTimeout(() => {
       setCurrentStep(1);
     }, 3000);
+    const stepTimeout2 = setTimeout(() => {
+      setCurrentStep(2);
+    }, 8000);
 
     // Animate progress bar with easing curve
     // Progresses quickly at first, then slows down as it approaches 95%
@@ -57,7 +61,8 @@ const AnalysisProgress: React.FC<AnalysisProgressProps> = ({ isLoading }) => {
     }, 100);
 
     return () => {
-      clearTimeout(stepTimeout);
+      clearTimeout(stepTimeout1);
+      clearTimeout(stepTimeout2);
       clearInterval(progressInterval);
     };
   }, [isLoading]);

@@ -27,18 +27,30 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 const SpendingBarChart: React.FC<SpendingBarChartProps> = ({ monthlyData, dailyData, weeklyData }) => {
-  const [period, setPeriod] = useState<'day' | 'week' | 'month'>('day');
+  const hasDailyData = dailyData.length > 0;
+  const hasWeeklyData = weeklyData.length > 0;
+
+  // Default to 'month' when daily data is unavailable (e.g. combined "All Periods" view)
+  const defaultPeriod = hasDailyData ? 'day' : 'month';
+  const [period, setPeriod] = useState<'day' | 'week' | 'month'>(defaultPeriod);
+
+  // Available tabs based on which data exists
+  const availablePeriods = (['day', 'week', 'month'] as const).filter((p) => {
+    if (p === 'day') return hasDailyData;
+    if (p === 'week') return hasWeeklyData;
+    return true; // month always available
+  });
+
+  // If current selection has no data (e.g. switched from single period to All), fall back
+  const effectivePeriod = availablePeriods.includes(period) ? period : 'month';
 
   const getData = () => {
-    switch (period) {
+    switch (effectivePeriod) {
       case 'day':
-        console.log('Daily data:', dailyData);
         return dailyData;
       case 'week':
-        console.log('Weekly data:', weeklyData);
         return weeklyData;
       case 'month':
-        console.log('Monthly data:', monthlyData);
         return monthlyData;
     }
   };
@@ -82,14 +94,15 @@ const SpendingBarChart: React.FC<SpendingBarChartProps> = ({ monthlyData, dailyD
 
   return (
     <div style={{ width: '100%' }}>
-      {/* Toggle Buttons */}
+      {/* Toggle Buttons — hidden when only month is available */}
+      {availablePeriods.length > 1 && (
       <div style={{ 
         display: 'flex', 
         gap: '8px', 
         marginBottom: '24px',
         justifyContent: 'center'
       }}>
-        {(['day', 'week', 'month'] as const).map((p) => (
+        {availablePeriods.map((p) => (
           <button
             key={p}
             onClick={() => setPeriod(p)}
@@ -97,9 +110,9 @@ const SpendingBarChart: React.FC<SpendingBarChartProps> = ({ monthlyData, dailyD
               padding: '8px 16px',
               borderRadius: '8px',
               border: 'none',
-              backgroundColor: period === p ? '#2563eb' : '#e5e7eb',
-              color: period === p ? 'white' : '#374151',
-              fontWeight: period === p ? '600' : '500',
+              backgroundColor: effectivePeriod === p ? '#2563eb' : '#e5e7eb',
+              color: effectivePeriod === p ? 'white' : '#374151',
+              fontWeight: effectivePeriod === p ? '600' : '500',
               cursor: 'pointer',
               fontSize: '14px',
               transition: 'all 0.2s ease',
@@ -110,6 +123,7 @@ const SpendingBarChart: React.FC<SpendingBarChartProps> = ({ monthlyData, dailyD
           </button>
         ))}
       </div>
+      )}
 
       {/* Chart */}
       <div style={{ width: '100%', height: 500, paddingTop: '40px' }}>

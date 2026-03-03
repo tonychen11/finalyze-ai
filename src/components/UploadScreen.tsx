@@ -5,18 +5,34 @@ import { UploadIcon } from './icons/UploadIcon';
 import AnalysisProgress from './AnalysisProgress';
 
 interface UploadScreenProps {
-  onFileUpload: (file: File) => void;
+  onFileUpload: (files: File[]) => void;
   isLoading: boolean;
   error: string | null;
 }
 
 const UploadScreen: React.FC<UploadScreenProps> = ({ onFileUpload, isLoading, error }) => {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [isDragging, setIsDragging] = useState(false);
 
+  const addFiles = (fileList: FileList) => {
+    const newFiles = Array.from(fileList).filter(
+      (f) => /\.(csv|xlsx?)$/i.test(f.name)
+    );
+    setSelectedFiles((prev) => {
+      // Deduplicate by name+size
+      const existing = new Set(prev.map((f) => `${f.name}|${f.size}`));
+      const unique = newFiles.filter((f) => !existing.has(`${f.name}|${f.size}`));
+      return [...prev, ...unique];
+    });
+  };
+
+  const removeFile = (index: number) => {
+    setSelectedFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files && event.target.files[0]) {
-      setSelectedFile(event.target.files[0]);
+    if (event.target.files && event.target.files.length > 0) {
+      addFiles(event.target.files);
     }
   };
 
@@ -41,14 +57,14 @@ const UploadScreen: React.FC<UploadScreenProps> = ({ onFileUpload, isLoading, er
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      setSelectedFile(e.dataTransfer.files[0]);
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      addFiles(e.dataTransfer.files);
     }
   }, []);
 
   const handleSubmit = () => {
-    if (selectedFile && !isLoading) {
-      onFileUpload(selectedFile);
+    if (selectedFiles.length > 0 && !isLoading) {
+      onFileUpload(selectedFiles);
     }
   };
 
@@ -70,9 +86,9 @@ const UploadScreen: React.FC<UploadScreenProps> = ({ onFileUpload, isLoading, er
         <AnalysisProgress isLoading={isLoading} />
       ) : (
         <>
-          <h2 style={{ fontSize: '36px', fontWeight: '700', marginBottom: '16px', letterSpacing: '-0.5px' }} className="text-slate-900 dark:text-white">Upload Your Statement</h2>
+          <h2 style={{ fontSize: '36px', fontWeight: '700', marginBottom: '16px', letterSpacing: '-0.5px' }} className="text-slate-900 dark:text-white">Upload Your Statements</h2>
           <p style={{ marginBottom: '32px', maxWidth: '500px', textAlign: 'center', fontSize: '16px', lineHeight: '1.6' }} className="text-slate-600 dark:text-slate-400">
-            Drop your CSV or Excel file here to begin. Your data is processed securely.
+            Drop one or more CSV/Excel files to begin. Upload multiple months for trend analysis.
           </p>
 
           <div 
@@ -100,23 +116,71 @@ const UploadScreen: React.FC<UploadScreenProps> = ({ onFileUpload, isLoading, er
               id="file-upload"
               style={{ display: 'none' }}
               accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+              multiple
               onChange={handleFileChange}
             />
             <label htmlFor="file-upload" style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <UploadIcon style={{ width: '48px', height: '48px', color: '#2563eb', marginBottom: '16px' }} />
-              {selectedFile ? (
-                <span style={{ fontWeight: '500', fontSize: '16px' }} className="text-slate-900 dark:text-white">{selectedFile.name}</span>
+              {selectedFiles.length > 0 ? (
+                <span style={{ fontWeight: '500', fontSize: '16px' }} className="text-slate-900 dark:text-white">
+                  {selectedFiles.length} file{selectedFiles.length > 1 ? 's' : ''} selected
+                </span>
               ) : (
                 <>
                   <span style={{ fontWeight: '600', color: '#2563eb', fontSize: '16px' }}>Click to upload</span>
                   <span style={{ fontSize: '14px' }} className="text-slate-500 dark:text-slate-400"> or drag and drop</span>
                 </>
               )}
-              <p style={{ fontSize: '12px', marginTop: '12px', margin: '12px 0 0 0' }} className="text-slate-500 dark:text-slate-400">CSV or XLSX (MAX. 10MB)</p>
+              <p style={{ fontSize: '12px', marginTop: '12px', margin: '12px 0 0 0' }} className="text-slate-500 dark:text-slate-400">CSV or XLSX · Multiple files supported (MAX. 10MB each)</p>
             </label>
           </div>
 
-          {selectedFile && (
+          {/* File list */}
+          {selectedFiles.length > 0 && (
+            <div style={{ marginTop: '20px', width: '100%', maxWidth: '500px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {selectedFiles.map((file, index) => (
+                <div
+                  key={`${file.name}-${index}`}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '10px 16px',
+                    borderRadius: '10px',
+                    backgroundColor: 'var(--card-bg, #f8fafc)',
+                    border: '1px solid var(--card-border, #e2e8f0)',
+                    fontSize: '14px',
+                  }}
+                  className="dark:bg-slate-800 dark:border-slate-700"
+                >
+                  <span className="text-slate-700 dark:text-slate-300" style={{ fontWeight: '500', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '360px' }}>
+                    {file.name}
+                  </span>
+                  <button
+                    onClick={(e) => { e.preventDefault(); removeFile(index); }}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      fontSize: '18px',
+                      lineHeight: '1',
+                      padding: '2px 6px',
+                      borderRadius: '4px',
+                      color: '#94a3b8',
+                      transition: 'color 0.2s ease',
+                    }}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = '#ef4444'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = '#94a3b8'; }}
+                    title="Remove file"
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {selectedFiles.length > 0 && (
             <button
               onClick={handleSubmit}
               disabled={isLoading}

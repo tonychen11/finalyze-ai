@@ -24,8 +24,8 @@ dist-ssr
 debug-response.json
 transactions-with-descriptions.txt
 
-# Prompts (AI analysis prompts)
-src/prompts/
+# Gemini API response cache (local dev only)
+.cache/
 
 # Repository documentation
 REPOSITORY_STRUCTURE.md

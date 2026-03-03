@@ -80,7 +80,7 @@ const Dashboard: React.FC<DashboardProps> = ({ result, onReset }) => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '20px', gridAutoFlow: 'dense' }}>
             <div style={{ gridColumn: 'span 1', padding: '28px', borderRadius: '16px', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)', border: '1px solid var(--card-border)', backgroundColor: 'var(--card-bg)' }} className="dark:bg-slate-800 dark:border-slate-700">
                 <h3 style={{ fontSize: '22px', fontWeight: '700', margin: '0 0 20px 0' }} className="text-slate-900 dark:text-white">Spending by Category</h3>
-                <CategoryPieChart data={result.categorySpending} />
+                <CategoryPieChart data={result.categorySpending} categorizedTransactions={result.categorizedTransactions} />
             </div>
              <div style={{ gridColumn: 'span 1', padding: '28px', borderRadius: '16px', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)', border: '1px solid var(--card-border)', backgroundColor: 'var(--card-bg)' }} className="dark:bg-slate-800 dark:border-slate-700">
                 <h3 style={{ fontSize: '22px', fontWeight: '700', margin: '0 0 20px 0' }} className="text-slate-900 dark:text-white">Spending Trend</h3>
