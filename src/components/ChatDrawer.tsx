@@ -137,11 +137,11 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
             width: '56px',
             height: '56px',
             borderRadius: '50%',
-            backgroundColor: '#2563eb',
-            color: 'white',
+            backgroundColor: 'var(--accent)',
+            color: 'var(--accent-contrast)',
             border: 'none',
             cursor: 'pointer',
-            boxShadow: '0 4px 16px rgba(37, 99, 235, 0.4)',
+            boxShadow: '0 4px 16px color-mix(in srgb, var(--accent) 40%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -150,11 +150,11 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = 'scale(1.08)';
-            e.currentTarget.style.boxShadow = '0 6px 20px rgba(37, 99, 235, 0.5)';
+            e.currentTarget.style.boxShadow = '0 6px 20px color-mix(in srgb, var(--accent) 50%, transparent)';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.transform = 'scale(1)';
-            e.currentTarget.style.boxShadow = '0 4px 16px rgba(37, 99, 235, 0.4)';
+            e.currentTarget.style.boxShadow = '0 4px 16px color-mix(in srgb, var(--accent) 40%, transparent)';
           }}
           title="Ask AI about your finances"
         >
@@ -194,7 +194,7 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
           flexDirection: 'column',
           boxShadow: '-4px 0 24px rgba(0, 0, 0, 0.12)',
         }}
-        className="bg-white dark:bg-slate-900"
+        className="bg-surface"
       >
         {/* Header */}
         <div
@@ -203,10 +203,10 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid',
+            borderBottom: '1px solid var(--border)',
             flexShrink: 0,
           }}
-          className="border-slate-200 dark:border-slate-700"
+          className="border-line"
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div
@@ -214,21 +214,21 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
                 width: '32px',
                 height: '32px',
                 borderRadius: '8px',
-                backgroundColor: '#2563eb',
+                backgroundColor: 'var(--accent)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-contrast)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }} className="text-slate-900 dark:text-white">
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '600' }} className="text-ink">
                 Ask Finalyze AI
               </h3>
-              <p style={{ margin: 0, fontSize: '12px' }} className="text-slate-500 dark:text-slate-400">
+              <p style={{ margin: 0, fontSize: '12px' }} className="text-muted">
                 Powered by Gemini
               </p>
             </div>
@@ -245,7 +245,7 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
               alignItems: 'center',
               justifyContent: 'center',
             }}
-            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="text-faint hover:text-ink hover:bg-surface-2"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -270,14 +270,14 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: '8px' }}>
               <p
                 style={{ fontSize: '14px', lineHeight: '1.5', margin: 0 }}
-                className="text-slate-500 dark:text-slate-400"
+                className="text-muted"
               >
                 Ask me anything about your spending — trends, savings tips, investment readiness, or drill into any category.
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <p
                   style={{ fontSize: '12px', fontWeight: '600', margin: 0, textTransform: 'uppercase', letterSpacing: '0.5px' }}
-                  className="text-slate-400 dark:text-slate-500"
+                  className="text-faint"
                 >
                   Suggested
                 </p>
@@ -288,7 +288,7 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
                     style={{
                       padding: '10px 14px',
                       borderRadius: '10px',
-                      border: '1px solid',
+                      border: '1px solid var(--border)',
                       cursor: 'pointer',
                       fontSize: '13px',
                       textAlign: 'left',
@@ -297,12 +297,12 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
                       lineHeight: '1.4',
                       background: 'none',
                     }}
-                    className="border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:border-blue-300 dark:hover:border-blue-600"
+                    className="border-line text-body hover:bg-accent-soft hover:border-accent"
                   >
-                    <span style={{ fontWeight: '500' }} className="text-blue-600 dark:text-blue-400">
+                    <span style={{ fontWeight: '500' }} className="text-accent">
                       {prompt.label}
                     </span>
-                    <span className="text-slate-400 dark:text-slate-500"> — </span>
+                    <span className="text-faint"> — </span>
                     {prompt.question.length > 80
                       ? prompt.question.slice(0, 80) + '…'
                       : prompt.question}
@@ -335,8 +335,8 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
                 }}
                 className={
                   msg.role === 'user'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
+                    ? 'bg-accent text-accent-contrast'
+                    : 'bg-surface-2 text-ink'
                 }
                 dangerouslySetInnerHTML={
                   msg.role === 'assistant'
@@ -360,7 +360,7 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
                   gap: '4px',
                   alignItems: 'center',
                 }}
-                className="bg-slate-100 dark:bg-slate-800"
+                className="bg-surface-2"
               >
                 <span className="chat-dot" style={{ animationDelay: '0ms' }} />
                 <span className="chat-dot" style={{ animationDelay: '150ms' }} />
@@ -377,12 +377,12 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
           onSubmit={handleSubmit}
           style={{
             padding: '12px 16px',
-            borderTop: '1px solid',
+            borderTop: '1px solid var(--border)',
             display: 'flex',
             gap: '8px',
             flexShrink: 0,
           }}
-          className="border-slate-200 dark:border-slate-700"
+          className="border-line"
         >
           <input
             ref={inputRef}
@@ -395,13 +395,13 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
               flex: 1,
               padding: '10px 14px',
               borderRadius: '10px',
-              border: '1px solid',
+              border: '1px solid var(--border)',
               fontSize: '14px',
               outline: 'none',
               transition: 'border-color 0.15s ease',
               background: 'transparent',
             }}
-            className="border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-blue-400 dark:focus:border-blue-500"
+            className="border-line text-ink placeholder-faint focus:border-accent"
           />
           <button
             type="submit"
@@ -410,8 +410,8 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
               padding: '10px 16px',
               borderRadius: '10px',
               border: 'none',
-              backgroundColor: isLoading || !input.trim() ? '#94a3b8' : '#2563eb',
-              color: 'white',
+              backgroundColor: isLoading || !input.trim() ? 'var(--faint)' : 'var(--accent)',
+              color: 'var(--accent-contrast)',
               fontWeight: '500',
               cursor: isLoading || !input.trim() ? 'not-allowed' : 'pointer',
               fontSize: '14px',
@@ -430,7 +430,7 @@ const ChatDrawer: React.FC<ChatDrawerProps> = ({
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background-color: #94a3b8;
+          background-color: var(--faint);
           animation: chatBounce 1s ease-in-out infinite;
         }
         @keyframes chatBounce {

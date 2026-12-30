@@ -18,18 +18,18 @@ const StatCard: React.FC<{ title: string; value: string | number; }> = ({ title,
       transition: 'all 0.3s ease',
       cursor: 'default',
       backgroundColor: 'var(--card-bg)',
-      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
+      boxShadow: 'var(--shadow)',
       border: '1px solid var(--card-border)'
     }}
-    className="dark:bg-slate-800 dark:border-slate-700 dark:shadow-lg"
+   
     onMouseEnter={(e) => {
       e.currentTarget.style.boxShadow = '0 8px 16px rgba(0, 0, 0, 0.10)';
     }}
     onMouseLeave={(e) => {
-      e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.06)';
+      e.currentTarget.style.boxShadow = 'var(--shadow)';
     }}>
-        <p style={{ fontSize: '13px', margin: '0 0 8px 0', fontWeight: '500', letterSpacing: '0.3px' }} className="text-slate-600 dark:text-slate-400">{title}</p>
-        <p style={{ fontSize: '32px', fontWeight: '600', color: '#2563eb', margin: 0 }} className="dark:text-blue-400">{value}</p>
+        <p style={{ fontSize: '12px', margin: '0 0 8px 0', fontWeight: '600', letterSpacing: '0.8px', textTransform: 'uppercase', }} className="text-muted">{title}</p>
+        <p style={{ fontSize: '30px', fontWeight: '700', color: 'var(--text)', margin: 0, letterSpacing: '-0.5px', fontVariantNumeric: 'tabular-nums' }}>{value}</p>
     </div>
 );
 
@@ -40,7 +40,7 @@ const Dashboard: React.FC<DashboardProps> = ({ result, onReset }) => {
   return (
     <div style={{ animation: 'fadeIn 0.3s ease-in', display: 'flex', flexDirection: 'column', gap: '32px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <h2 style={{ fontSize: '32px', fontWeight: '700', margin: 0, letterSpacing: '-0.5px' }} className="text-slate-900 dark:text-white">Financial Dashboard</h2>
+            <h2 style={{ fontSize: '44px', fontWeight: '400', margin: 0, lineHeight: 1.1, fontFamily: 'var(--font-display), Georgia, serif' }} className="text-ink">Financial Dashboard</h2>
             <button
                 onClick={onReset}
                 style={{
@@ -48,23 +48,23 @@ const Dashboard: React.FC<DashboardProps> = ({ result, onReset }) => {
                   paddingRight: '24px',
                   paddingTop: '10px',
                   paddingBottom: '10px',
-                  backgroundColor: '#2563eb',
-                  color: '#ffffff',
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-contrast)',
                   fontWeight: '500',
                   borderRadius: '10px',
                   border: 'none',
-                  boxShadow: '0 4px 12px rgba(37, 99, 235, 0.15)',
+                  boxShadow: '0 4px 12px color-mix(in srgb, var(--accent) 15%, transparent)',
                   cursor: 'pointer',
                   fontSize: '14px',
                   transition: 'all 0.2s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#1d4ed8';
-                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(37, 99, 235, 0.25)';
+                  e.currentTarget.style.backgroundColor = 'var(--accent-strong)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px color-mix(in srgb, var(--accent) 25%, transparent)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = '#2563eb';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(37, 99, 235, 0.15)';
+                  e.currentTarget.style.backgroundColor = 'var(--accent)';
+                  e.currentTarget.style.boxShadow = '0 4px 12px color-mix(in srgb, var(--accent) 15%, transparent)';
                 }}
             >
                 Analyze Another
@@ -78,12 +78,12 @@ const Dashboard: React.FC<DashboardProps> = ({ result, onReset }) => {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '20px', gridAutoFlow: 'dense' }}>
-            <div style={{ gridColumn: 'span 1', padding: '28px', borderRadius: '16px', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)', border: '1px solid var(--card-border)', backgroundColor: 'var(--card-bg)' }} className="dark:bg-slate-800 dark:border-slate-700">
-                <h3 style={{ fontSize: '22px', fontWeight: '700', margin: '0 0 20px 0' }} className="text-slate-900 dark:text-white">Spending by Category</h3>
+            <div style={{ gridColumn: 'span 1', padding: '28px', borderRadius: '16px', boxShadow: 'var(--shadow)', border: '1px solid var(--card-border)', backgroundColor: 'var(--card-bg)' }}>
+                <h3 style={{ fontSize: '17px', fontWeight: '700', margin: '0 0 20px 0' }} className="text-ink">Spending by Category</h3>
                 <CategoryPieChart data={result.categorySpending} categorizedTransactions={result.categorizedTransactions} />
             </div>
-             <div style={{ gridColumn: 'span 1', padding: '28px', borderRadius: '16px', boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)', border: '1px solid var(--card-border)', backgroundColor: 'var(--card-bg)' }} className="dark:bg-slate-800 dark:border-slate-700">
-                <h3 style={{ fontSize: '22px', fontWeight: '700', margin: '0 0 20px 0' }} className="text-slate-900 dark:text-white">Spending Trend</h3>
+             <div style={{ gridColumn: 'span 1', padding: '28px', borderRadius: '16px', boxShadow: 'var(--shadow)', border: '1px solid var(--card-border)', backgroundColor: 'var(--card-bg)' }}>
+                <h3 style={{ fontSize: '17px', fontWeight: '700', margin: '0 0 20px 0' }} className="text-ink">Spending Trend</h3>
                 <SpendingBarChart monthlyData={result.monthlySpending} dailyData={result.dailySpending} weeklyData={result.weeklySpending} />
             </div>
         </div>

@@ -17,16 +17,7 @@ interface TrendBarChartProps {
   periodLabels: string[];
 }
 
-const COLORS = [
-  '#2563eb',
-  '#f59e0b',
-  '#10b981',
-  '#ef4444',
-  '#8b5cf6',
-  '#ec4899',
-  '#06b6d4',
-  '#f97316',
-];
+const COLORS = ['#0f7a5c', '#e8a33d', '#3b82c4', '#d1495b', '#7b61c9', '#2aa9a1', '#e07b39', '#8a9a5b'];
 
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
@@ -35,7 +26,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
     return (
       <div
         style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
+          backgroundColor: 'var(--tooltip-bg)',
           padding: '12px 16px',
           borderRadius: '12px',
           boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
@@ -46,7 +37,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
         <p
           style={{
             margin: '0 0 8px 0',
-            color: '#1f2937',
+            color: 'var(--text)',
             fontWeight: '600',
             fontSize: '14px',
           }}
@@ -104,14 +95,14 @@ const TrendBarChart: React.FC<TrendBarChartProps> = ({
             data={chartData}
             margin={{ top: 10, right: 20, left: 0, bottom: 5 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
             <XAxis
               dataKey="period"
               tickFormatter={shortLabel}
-              tick={{ fill: '#9ca3af', fontSize: '13px' }}
-              stroke="#f0f0f0"
+              tick={{ fill: 'var(--faint)', fontSize: '13px' }}
+              stroke="var(--border)"
             />
-            <YAxis tick={{ fill: '#9ca3af', fontSize: '13px' }} stroke="#f0f0f0" />
+            <YAxis tick={{ fill: 'var(--faint)', fontSize: '13px' }} stroke="var(--border)" />
             <Tooltip content={<CustomTooltip />} />
             {visibleTrends.map((trend, i) => (
               <Line
@@ -150,7 +141,7 @@ const TrendBarChart: React.FC<TrendBarChartProps> = ({
                 display: 'inline-block',
               }}
             />
-            <span className="text-slate-600 dark:text-slate-300">{trend.category}</span>
+            <span className="text-body">{trend.category}</span>
           </div>
         ))}
       </div>
@@ -177,12 +168,12 @@ const TrendBarChart: React.FC<TrendBarChartProps> = ({
                 fontSize: '13px',
                 fontWeight: '500',
                 backgroundColor: isFlat
-                  ? '#f1f5f9'
+                  ? 'var(--surface-2)'
                   : isUp
                     ? 'rgba(239, 68, 68, 0.08)'
                     : 'rgba(16, 185, 129, 0.08)',
-                color: isFlat ? '#64748b' : isUp ? '#dc2626' : '#059669',
-                border: `1px solid ${isFlat ? '#e2e8f0' : isUp ? 'rgba(239, 68, 68, 0.2)' : 'rgba(16, 185, 129, 0.2)'}`,
+                color: isFlat ? 'var(--muted)' : isUp ? 'var(--danger)' : 'var(--accent)',
+                border: `1px solid ${isFlat ? 'var(--border)' : isUp ? 'rgba(239, 68, 68, 0.2)' : 'rgba(16, 185, 129, 0.2)'}`,
               }}
             >
               {trend.category}{' '}

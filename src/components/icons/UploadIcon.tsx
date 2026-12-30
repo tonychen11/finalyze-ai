@@ -12,7 +12,7 @@ export const UploadIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
     <path
       strokeLinecap="round"
       strokeLinejoin="round"
-      d="M12 16.5V9.75m0 0l-3.75 3.75M12 9.75l3.75 3.75M3.75 18A5.25 5.25 0 009 20.25h6A5.25 5.25 0 0020.25 15a4.5 4.5 0 00-4.5-4.5H15m-5.25 0A3.75 3.75 0 006 11.25"
+      d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v2.5A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5V16"
     />
   </svg>
 );

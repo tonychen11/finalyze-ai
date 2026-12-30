@@ -107,20 +107,40 @@ export default function Home() {
     setError(null);
   }, []);
 
+  const hasResult = Boolean(multiResult || analysisResult);
+
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col items-center p-4 sm:p-6 lg:p-8 transition-colors">
-      <header className="w-full max-w-7xl mx-auto mb-8 text-center flex flex-col items-center gap-4">
-        <div className="flex justify-center w-full">
+    <div className="min-h-screen flex flex-col">
+      <header className="sticky top-0 z-10 border-b border-line bg-bg">
+        <div className="w-full max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
+          <div className="flex items-center gap-2.5">
+            <span className="flex items-end gap-[3px] h-7 w-7 p-1.5 rounded-lg bg-accent" aria-hidden="true">
+              <span className="w-1 h-[40%] rounded-sm bg-accent-contrast" />
+              <span className="w-1 h-[70%] rounded-sm bg-accent-contrast" />
+              <span className="w-1 h-full rounded-sm bg-accent-contrast" />
+            </span>
+            <span className="text-lg font-bold tracking-tight text-ink">
+              Finalyze <span className="text-accent">AI</span>
+            </span>
+          </div>
           <ThemeToggle />
         </div>
-        <h1 className="text-5xl sm:text-6xl font-bold text-slate-900 dark:text-white">
-          Finalyze <span className="text-blue-600 dark:text-blue-400">AI</span>
-        </h1>
-        <p className="text-slate-600 dark:text-slate-400 mt-2 text-xl">
-          Upload your bank statements to get AI-powered insights.
-        </p>
       </header>
-      <main className="w-full max-w-7xl mx-auto flex-grow">
+
+      <main className="w-full max-w-7xl mx-auto flex-grow px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        {!hasResult && !isLoading && (
+          <div className="text-center mb-10 animate-fade-in">
+            <p className="inline-block mb-5 px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-semibold tracking-wide uppercase">
+              AI-powered spending insights
+            </p>
+            <h1 className="font-display text-5xl sm:text-7xl leading-[1.05] text-ink">
+              See where your <em className="text-accent">money</em> goes.
+            </h1>
+            <p className="text-muted mt-5 text-lg max-w-xl mx-auto">
+              Upload your bank statements to get AI-powered insights.
+            </p>
+          </div>
+        )}
         {multiResult ? (
           <TrendDashboard result={multiResult} onReset={handleReset} />
         ) : analysisResult ? (
@@ -129,7 +149,8 @@ export default function Home() {
           <UploadScreen onFileUpload={handleFileUpload} isLoading={isLoading} error={error} />
         )}
       </main>
-      <footer className="w-full max-w-7xl mx-auto mt-8 text-center text-slate-500 dark:text-slate-400 text-sm">
+
+      <footer className="w-full max-w-7xl mx-auto px-4 py-6 text-center text-faint text-sm">
         <p>&copy; {new Date().getFullYear()} Finalyze-AI. All rights reserved.</p>
       </footer>
     </div>

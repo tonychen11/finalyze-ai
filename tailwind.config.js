@@ -7,13 +7,32 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // All colours point at the CSS variables in globals.css,
+      // so light and dark mode are handled in one place.
       colors: {
-        primary: '#f97316',      // Orange - warmth & energy
-        'primary-dark': '#ea580c', // Darker orange for hover
-        accent: '#3b82f6',       // Blue - stability & trust
-        'accent-dark': '#1d4ed8', // Darker blue for hover
-        success: '#10b981',      // Green - growth & gains
-        warning: '#f59e0b',      // Amber - caution
+        bg: 'var(--bg)',
+        surface: 'var(--surface)',
+        'surface-2': 'var(--surface-2)',
+        line: 'var(--border)',
+        track: 'var(--track)',
+        ink: 'var(--text)',
+        body: 'var(--body)',
+        muted: 'var(--muted)',
+        faint: 'var(--faint)',
+        accent: {
+          DEFAULT: 'var(--accent)',
+          strong: 'var(--accent-strong)',
+          soft: 'var(--accent-soft)',
+          contrast: 'var(--accent-contrast)',
+        },
+        danger: 'var(--danger)',
+      },
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+      },
+      boxShadow: {
+        card: 'var(--shadow)',
       },
     },
   },

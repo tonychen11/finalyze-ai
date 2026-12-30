@@ -7,9 +7,9 @@ interface AnalysisProgressProps {
 }
 
 const steps = [
-  { label: 'Uploading files...', icon: '📤', description: 'Securely transferring your data' },
-  { label: 'Analyzing with AI...', icon: '🤖', description: 'Categorizing spending across periods' },
-  { label: 'Synthesizing trends...', icon: '📊', description: 'Detecting patterns across your statements' },
+  { label: 'Uploading files', description: 'Securely transferring your data' },
+  { label: 'Analyzing with AI', description: 'Categorizing spending across periods' },
+  { label: 'Synthesizing trends', description: 'Detecting patterns across your statements' },
 ];
 
 const AnalysisProgress: React.FC<AnalysisProgressProps> = ({ isLoading }) => {
@@ -68,161 +68,45 @@ const AnalysisProgress: React.FC<AnalysisProgressProps> = ({ isLoading }) => {
   }, [isLoading]);
 
   return (
-    <div style={{
-      textAlign: 'center',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: '60vh',
-      padding: '40px 32px',
-    }}>
-      {/* Steps Indicator */}
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        gap: '40px',
-        width: '100%',
-        maxWidth: '600px',
-        marginBottom: '48px',
-      }}>
-        {steps.map((step, index) => (
-          <div
-            key={index}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              opacity: index <= currentStep ? 1 : 0.4,
-              transition: 'opacity 0.3s ease',
-            }}
-          >
-            <div
-              style={{
-                width: '56px',
-                height: '56px',
-                borderRadius: '50%',
-                backgroundColor: index < currentStep ? '#10b981' : index === currentStep ? '#2563eb' : '#e5e7eb',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '28px',
-                color: index <= currentStep ? 'white' : '#9ca3af',
-                fontWeight: '600',
-                transition: 'all 0.4s ease',
-                boxShadow: index === currentStep ? '0 0 20px rgba(37, 99, 235, 0.3)' : 'none',
-              }}
+    <div className="flex flex-col items-center justify-center text-center min-h-[50vh] px-6 py-12">
+      {/* Steps indicator */}
+      <ol className="flex justify-center gap-6 sm:gap-10 w-full max-w-xl mb-12">
+        {steps.map((step, index) => {
+          const isDone = index < currentStep;
+          const isCurrent = index === currentStep;
+          return (
+            <li
+              key={index}
+              className={`flex flex-col items-center transition-opacity ${index <= currentStep ? 'opacity-100' : 'opacity-40'}`}
             >
-              {index < currentStep ? '✓' : step.icon.split(' ')[0]}
-            </div>
-            <p style={{
-              fontSize: '12px',
-              color: '#6b7280',
-              marginTop: '8px',
-              fontWeight: '500',
-            }}>
-              {step.label}
-            </p>
-          </div>
-        ))}
-      </div>
+              <span
+                className={`flex items-center justify-center w-11 h-11 rounded-full font-semibold tabular transition-all ${
+                  isDone || isCurrent ? 'bg-accent text-accent-contrast' : 'bg-track text-faint'
+                } ${isCurrent ? 'ring-4 ring-[var(--accent-soft)]' : ''}`}
+              >
+                {isDone ? '✓' : index + 1}
+              </span>
+              <span className="text-xs text-muted mt-2 font-medium">{step.label}</span>
+            </li>
+          );
+        })}
+      </ol>
 
-      {/* Current Step Description */}
-      <div style={{
-        marginBottom: '32px',
-        minHeight: '50px',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-      }}>
-        <h2 style={{
-          fontSize: '24px',
-          fontWeight: '600',
-          color: '#2563eb',
-          margin: '0 0 8px 0',
-          transition: 'opacity 0.5s ease',
-        }}>
-          {steps[currentStep].icon} {steps[currentStep].label}
-        </h2>
-        <p style={{
-          fontSize: '14px',
-          color: '#6b7280',
-          margin: 0,
-          transition: 'opacity 0.5s ease',
-        }}>
-          {steps[currentStep].description}
-        </p>
-      </div>
+      {/* Current step */}
+      <h2 className="font-display text-4xl text-ink mb-2">{steps[currentStep].label}...</h2>
+      <p className="text-sm text-muted mb-8">{steps[currentStep].description}</p>
 
-      {/* Animated Progress Bar */}
-      <div style={{
-        width: '100%',
-        maxWidth: '400px',
-        height: '6px',
-        backgroundColor: '#e5e7eb',
-        borderRadius: '3px',
-        overflow: 'hidden',
-        marginBottom: '32px',
-        position: 'relative',
-      }}>
+      {/* Progress bar */}
+      <div className="w-full max-w-sm h-1.5 bg-track rounded-full overflow-hidden mb-6">
         <div
-          style={{
-            height: '100%',
-            backgroundColor: '#2563eb',
-            width: `${progress}%`,
-            transition: 'width 0.8s ease',
-            borderRadius: '3px',
-            boxShadow: progress >= 95 ? '0 0 20px rgba(37, 99, 235, 0.8)' : '0 0 10px rgba(37, 99, 235, 0.4)',
-            animation: progress >= 95 ? 'glow 1.5s ease-in-out infinite' : 'none',
-          }}
+          className={`h-full bg-accent rounded-full ${progress >= 95 ? 'animate-pulse' : ''}`}
+          style={{ width: `${progress}%`, transition: 'width 0.8s ease' }}
         />
       </div>
 
-      {/* Pulse text when at 95% */}
-      <p style={{
-        fontSize: '13px',
-        color: progress >= 95 ? '#2563eb' : '#6b7280',
-        margin: '0 0 16px 0',
-        fontWeight: '500',
-        animation: progress >= 95 ? 'pulse-text 1.5s ease-in-out infinite' : 'none',
-      }}>
-        {progress >= 95 ? '✨ Almost there, finalizing your analysis...' : 'Processing your data...'}
+      <p className={`text-sm font-medium ${progress >= 95 ? 'text-accent' : 'text-muted'}`}>
+        {progress >= 95 ? 'Almost there, finalizing your analysis...' : 'Processing your data...'}
       </p>
-
-      <style>{`
-        @keyframes fadeInOut {
-          0% { opacity: 0.5; }
-          50% { opacity: 1; }
-          100% { opacity: 0.5; }
-        }
-        
-        @keyframes glow {
-          0% {
-            box-shadow: 0 0 20px rgba(37, 99, 235, 0.8);
-          }
-          50% {
-            box-shadow: 0 0 30px rgba(37, 99, 235, 1), inset 0 0 10px rgba(255, 255, 255, 0.3);
-          }
-          100% {
-            box-shadow: 0 0 20px rgba(37, 99, 235, 0.8);
-          }
-        }
-        
-        @keyframes pulse-text {
-          0% {
-            opacity: 1;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.7;
-            transform: scale(1.05);
-          }
-          100% {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-      `}</style>
     </div>
   );
 };

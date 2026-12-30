@@ -24,31 +24,31 @@ const StatCard: React.FC<{ title: string; value: string | number }> = ({
       transition: 'all 0.3s ease',
       cursor: 'default',
       backgroundColor: 'var(--card-bg)',
-      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
+      boxShadow: 'var(--shadow)',
       border: '1px solid var(--card-border)',
     }}
-    className="dark:bg-slate-800 dark:border-slate-700 dark:shadow-lg"
+   
     onMouseEnter={(e) => {
       e.currentTarget.style.boxShadow = '0 8px 16px rgba(0, 0, 0, 0.10)';
     }}
     onMouseLeave={(e) => {
-      e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.06)';
+      e.currentTarget.style.boxShadow = 'var(--shadow)';
     }}
   >
     <p
       style={{
-        fontSize: '13px',
+        fontSize: '12px',
         margin: '0 0 8px 0',
-        fontWeight: '500',
-        letterSpacing: '0.3px',
+        fontWeight: '600',
+        letterSpacing: '0.8px', textTransform: 'uppercase',
       }}
-      className="text-slate-600 dark:text-slate-400"
+      className="text-muted"
     >
       {title}
     </p>
     <p
-      style={{ fontSize: '32px', fontWeight: '600', color: '#2563eb', margin: 0 }}
-      className="dark:text-blue-400"
+      style={{ fontSize: '30px', fontWeight: '700', color: 'var(--text)', margin: 0, letterSpacing: '-0.5px', fontVariantNumeric: 'tabular-nums' }}
+     
     >
       {value}
     </p>
@@ -96,29 +96,31 @@ const TrendDashboard: React.FC<TrendDashboardProps> = ({ result, onReset }) => {
       <div
         style={{
           display: 'flex',
-          flexDirection: 'column',
+          flexWrap: 'wrap',
           gap: '16px',
           justifyContent: 'space-between',
-          alignItems: 'flex-start',
+          alignItems: 'center',
         }}
       >
         <h2
           style={{
-            fontSize: '32px',
-            fontWeight: '700',
+            fontSize: '44px',
+            fontWeight: '400',
             margin: 0,
-            letterSpacing: '-0.5px',
+            lineHeight: 1.1,
+            fontFamily: 'var(--font-display), Georgia, serif',
           }}
-          className="text-slate-900 dark:text-white"
+          className="text-ink"
         >
           Financial Dashboard
           {result.perFile.length > 1 && (
             <span
               style={{
-                fontSize: '16px',
+                fontSize: '15px',
                 fontWeight: '500',
                 marginLeft: '12px',
-                color: '#64748b',
+                fontFamily: 'var(--font-sans), system-ui, sans-serif',
+                color: 'var(--muted)',
               }}
             >
               · {result.perFile.length} periods
@@ -132,25 +134,25 @@ const TrendDashboard: React.FC<TrendDashboardProps> = ({ result, onReset }) => {
             paddingRight: '24px',
             paddingTop: '10px',
             paddingBottom: '10px',
-            backgroundColor: '#2563eb',
-            color: '#ffffff',
+            backgroundColor: 'var(--accent)',
+            color: 'var(--accent-contrast)',
             fontWeight: '500',
             borderRadius: '10px',
             border: 'none',
-            boxShadow: '0 4px 12px rgba(37, 99, 235, 0.15)',
+            boxShadow: '0 4px 12px color-mix(in srgb, var(--accent) 15%, transparent)',
             cursor: 'pointer',
             fontSize: '14px',
             transition: 'all 0.2s ease',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = '#1d4ed8';
+            e.currentTarget.style.backgroundColor = 'var(--accent-strong)';
             e.currentTarget.style.boxShadow =
-              '0 6px 16px rgba(37, 99, 235, 0.25)';
+              '0 6px 16px color-mix(in srgb, var(--accent) 25%, transparent)';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = '#2563eb';
+            e.currentTarget.style.backgroundColor = 'var(--accent)';
             e.currentTarget.style.boxShadow =
-              '0 4px 12px rgba(37, 99, 235, 0.15)';
+              '0 4px 12px color-mix(in srgb, var(--accent) 15%, transparent)';
           }}
         >
           Analyze Again
@@ -170,10 +172,10 @@ const TrendDashboard: React.FC<TrendDashboardProps> = ({ result, onReset }) => {
             onClick={() => setSelectedPeriodIdx(null)}
             style={{
               padding: '8px 18px',
-              borderRadius: '10px',
-              border: 'none',
-              backgroundColor: isShowingAll ? '#2563eb' : '#e5e7eb',
-              color: isShowingAll ? 'white' : '#374151',
+              borderRadius: '999px',
+              border: '1px solid var(--border)',
+              backgroundColor: isShowingAll ? 'var(--accent)' : 'var(--surface)',
+              color: isShowingAll ? 'var(--accent-contrast)' : 'var(--body)',
               fontWeight: isShowingAll ? '600' : '500',
               cursor: 'pointer',
               fontSize: '14px',
@@ -198,10 +200,10 @@ const TrendDashboard: React.FC<TrendDashboardProps> = ({ result, onReset }) => {
                 onClick={() => setSelectedPeriodIdx(idx)}
                 style={{
                   padding: '8px 18px',
-                  borderRadius: '10px',
-                  border: 'none',
-                  backgroundColor: isActive ? '#2563eb' : '#e5e7eb',
-                  color: isActive ? 'white' : '#374151',
+                  borderRadius: '999px',
+                  border: '1px solid var(--border)',
+                  backgroundColor: isActive ? 'var(--accent)' : 'var(--surface)',
+                  color: isActive ? 'var(--accent-contrast)' : 'var(--body)',
                   fontWeight: isActive ? '600' : '500',
                   cursor: 'pointer',
                   fontSize: '14px',
@@ -256,19 +258,19 @@ const TrendDashboard: React.FC<TrendDashboardProps> = ({ result, onReset }) => {
           style={{
             padding: '28px',
             borderRadius: '16px',
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
+            boxShadow: 'var(--shadow)',
             border: '1px solid var(--card-border)',
             backgroundColor: 'var(--card-bg)',
           }}
-          className="dark:bg-slate-800 dark:border-slate-700"
+         
         >
           <h3
             style={{
-              fontSize: '22px',
+              fontSize: '17px',
               fontWeight: '700',
               margin: '0 0 20px 0',
             }}
-            className="text-slate-900 dark:text-white"
+            className="text-ink"
           >
             Category Trends Across Periods
           </h3>
@@ -293,19 +295,19 @@ const TrendDashboard: React.FC<TrendDashboardProps> = ({ result, onReset }) => {
             gridColumn: 'span 1',
             padding: '28px',
             borderRadius: '16px',
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
+            boxShadow: 'var(--shadow)',
             border: '1px solid var(--card-border)',
             backgroundColor: 'var(--card-bg)',
           }}
-          className="dark:bg-slate-800 dark:border-slate-700"
+         
         >
           <h3
             style={{
-              fontSize: '22px',
+              fontSize: '17px',
               fontWeight: '700',
               margin: '0 0 20px 0',
             }}
-            className="text-slate-900 dark:text-white"
+            className="text-ink"
           >
             {isShowingAll ? 'Combined Spending by Category' : 'Spending by Category'}
           </h3>
@@ -325,19 +327,19 @@ const TrendDashboard: React.FC<TrendDashboardProps> = ({ result, onReset }) => {
             gridColumn: 'span 1',
             padding: '28px',
             borderRadius: '16px',
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
+            boxShadow: 'var(--shadow)',
             border: '1px solid var(--card-border)',
             backgroundColor: 'var(--card-bg)',
           }}
-          className="dark:bg-slate-800 dark:border-slate-700"
+         
         >
           <h3
             style={{
-              fontSize: '22px',
+              fontSize: '17px',
               fontWeight: '700',
               margin: '0 0 20px 0',
             }}
-            className="text-slate-900 dark:text-white"
+            className="text-ink"
           >
             {isShowingAll ? 'Monthly Spending Overview' : 'Spending Trend'}
           </h3>

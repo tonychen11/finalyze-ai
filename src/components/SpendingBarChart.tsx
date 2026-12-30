@@ -12,14 +12,14 @@ const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
         return (
             <div style={{
-              backgroundColor: 'rgba(255, 255, 255, 0.95)',
+              backgroundColor: 'var(--tooltip-bg)',
               padding: '12px 16px',
               borderRadius: '12px',
               boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
               border: 'none'
             }}>
-                <p style={{ margin: '0 0 4px 0', color: '#1f2937', fontWeight: '500', fontSize: '16px' }}>{`${label}`}</p>
-                <p style={{ margin: 0, color: '#2563eb', fontSize: '16px' }}>{`Spending: $${payload[0].value.toFixed(2)}`}</p>
+                <p style={{ margin: '0 0 4px 0', color: 'var(--text)', fontWeight: '500', fontSize: '16px' }}>{`${label}`}</p>
+                <p style={{ margin: 0, color: 'var(--accent)', fontSize: '16px' }}>{`Spending: $${payload[0].value.toFixed(2)}`}</p>
             </div>
         );
     }
@@ -82,7 +82,7 @@ const SpendingBarChart: React.FC<SpendingBarChartProps> = ({ monthlyData, dailyD
       <text
         x={x}
         y={y}
-        fill="#9ca3af"
+        fill="var(--faint)"
         fontSize="13px"
         textAnchor="middle"
         dy={4}
@@ -110,8 +110,8 @@ const SpendingBarChart: React.FC<SpendingBarChartProps> = ({ monthlyData, dailyD
               padding: '8px 16px',
               borderRadius: '8px',
               border: 'none',
-              backgroundColor: effectivePeriod === p ? '#2563eb' : '#e5e7eb',
-              color: effectivePeriod === p ? 'white' : '#374151',
+              backgroundColor: effectivePeriod === p ? 'var(--accent)' : 'var(--track)',
+              color: effectivePeriod === p ? 'var(--accent-contrast)' : 'var(--body)',
               fontWeight: effectivePeriod === p ? '600' : '500',
               cursor: 'pointer',
               fontSize: '14px',
@@ -137,11 +137,11 @@ const SpendingBarChart: React.FC<SpendingBarChartProps> = ({ monthlyData, dailyD
               bottom: 5,
             }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
-            <XAxis dataKey="name" tick={<SmartXAxis />} stroke="#f0f0f0" interval={0} />
-            <YAxis tick={{ fill: '#9ca3af', fontSize: '14px' }} stroke="#f0f0f0" />
-            <Tooltip cursor={{fill: 'rgba(37, 99, 235, 0.05)'}} content={<CustomTooltip />} />
-            <Bar dataKey="spending" fill="#2563eb" radius={[6, 6, 0, 0]} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+            <XAxis dataKey="name" tick={<SmartXAxis />} stroke="var(--border)" interval={0} />
+            <YAxis tick={{ fill: 'var(--faint)', fontSize: '14px' }} stroke="var(--border)" />
+            <Tooltip cursor={{fill: 'color-mix(in srgb, var(--accent) 5%, transparent)'}} content={<CustomTooltip />} />
+            <Bar dataKey="spending" fill="var(--accent)" radius={[6, 6, 0, 0]} maxBarSize={56} />
           </BarChart>
         </ResponsiveContainer>
       </div>

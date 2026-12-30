@@ -2,12 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg: #f6f7f3;
+  --surface: #ffffff;
+  --surface-2: #f0f2ec;
+  --border: #e2e6dd;
+  --track: #e4e8df;
+  --text: #14201b;
+  --body: #33413a;
+  --muted: #5f6d66;
+  --faint: #8c9890;
+  --accent: #0f7a5c;
+  --accent-strong: #0a5f47;
+  --accent-soft: rgba(15, 122, 92, 0.1);
+  --accent-contrast: #ffffff;
+  --danger: #c8442f;
+  --tooltip-bg: rgba(255, 255, 255, 0.97);
+  --shadow: 0 1px 2px rgba(20, 32, 27, 0.04), 0 8px 24px rgba(20, 32, 27, 0.06);
+
+  /* names the components already use */
+  --card-bg: var(--surface);
+  --card-border: var(--border);
+}
+
+.dark {
+  --bg: #0b110f;
+  --surface: #121a17;
+  --surface-2: #19231f;
+  --border: #25322c;
+  --track: #25322c;
+  --text: #eaf1ec;
+  --body: #c7d2cb;
+  --muted: #98a69e;
+  --faint: #6c7972;
+  --accent: #3ddc97;
+  --accent-strong: #6ae7b1;
+  --accent-soft: rgba(61, 220, 151, 0.12);
+  --accent-contrast: #06140e;
+  --danger: #ff8370;
+  --tooltip-bg: rgba(25, 35, 31, 0.97);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
 body {
-  background: #f8fafc;
-  color: #1e293b;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* used by the dashboards' inline animation */
+@keyframes fadeIn {
   from {
     opacity: 0;
   }
@@ -17,5 +89,14 @@ body {
 }
 
 .animate-fade-in {
-  animation: fade-in 0.3s ease-in-out;
+  animation: fade-in 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

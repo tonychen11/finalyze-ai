@@ -68,161 +68,91 @@ const UploadScreen: React.FC<UploadScreenProps> = ({ onFileUpload, isLoading, er
     }
   };
 
-  return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: '60vh',
-      backgroundColor: 'var(--upload-bg)',
-      borderRadius: '20px',
-      padding: '40px 32px',
-      border: '1px solid var(--upload-border)',
-      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.06)',
-    }}
-    className="dark:bg-slate-900 dark:border-slate-700">
-      {isLoading ? (
+  if (isLoading) {
+    return (
+      <div className="card max-w-2xl mx-auto">
         <AnalysisProgress isLoading={isLoading} />
-      ) : (
-        <>
-          <h2 style={{ fontSize: '36px', fontWeight: '700', marginBottom: '16px', letterSpacing: '-0.5px' }} className="text-slate-900 dark:text-white">Upload Your Statements</h2>
-          <p style={{ marginBottom: '32px', maxWidth: '500px', textAlign: 'center', fontSize: '16px', lineHeight: '1.6' }} className="text-slate-600 dark:text-slate-400">
-            Drop one or more CSV/Excel files to begin. Upload multiple months for trend analysis.
-          </p>
+      </div>
+    );
+  }
 
-          <div 
-            onDragEnter={handleDragEnter}
-            onDragLeave={handleDragLeave}
-            onDragOver={handleDragOver}
-            onDrop={handleDrop}
-            style={{
-              width: '100%',
-              maxWidth: '500px',
-              padding: '40px 32px',
-              border: '2px dashed',
-              borderColor: isDragging ? '#2563eb' : 'var(--upload-border-dashed)',
-              borderRadius: '16px',
-              textAlign: 'center',
-              transition: 'all 0.3s ease',
-              backgroundColor: isDragging ? '#eff6ff' : 'var(--upload-drop-bg)',
-              cursor: 'pointer',
-              transform: isDragging ? 'scale(1.02)' : 'scale(1)'
-            }}
-            className="dark:bg-slate-800 dark:border-slate-600 dark:hover:border-slate-500"
-          >
-            <input
-              type="file"
-              id="file-upload"
-              style={{ display: 'none' }}
-              accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-              multiple
-              onChange={handleFileChange}
-            />
-            <label htmlFor="file-upload" style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <UploadIcon style={{ width: '48px', height: '48px', color: '#2563eb', marginBottom: '16px' }} />
-              {selectedFiles.length > 0 ? (
-                <span style={{ fontWeight: '500', fontSize: '16px' }} className="text-slate-900 dark:text-white">
-                  {selectedFiles.length} file{selectedFiles.length > 1 ? 's' : ''} selected
-                </span>
-              ) : (
-                <>
-                  <span style={{ fontWeight: '600', color: '#2563eb', fontSize: '16px' }}>Click to upload</span>
-                  <span style={{ fontSize: '14px' }} className="text-slate-500 dark:text-slate-400"> or drag and drop</span>
-                </>
-              )}
-              <p style={{ fontSize: '12px', marginTop: '12px', margin: '12px 0 0 0' }} className="text-slate-500 dark:text-slate-400">CSV or XLSX · Multiple files supported (MAX. 10MB each)</p>
-            </label>
-          </div>
+  return (
+    <div className="max-w-2xl mx-auto animate-fade-in">
+      <div className="card p-5 sm:p-8">
+        <div
+          onDragEnter={handleDragEnter}
+          onDragLeave={handleDragLeave}
+          onDragOver={handleDragOver}
+          onDrop={handleDrop}
+          className={`rounded-xl border-2 border-dashed text-center transition-all ${
+            isDragging ? 'border-accent bg-accent-soft scale-[1.01]' : 'border-line bg-surface-2 hover:border-accent'
+          }`}
+        >
+          <input
+            type="file"
+            id="file-upload"
+            className="hidden"
+            accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+            multiple
+            onChange={handleFileChange}
+          />
+          <label htmlFor="file-upload" className="cursor-pointer flex flex-col items-center px-6 py-12">
+            <span className="flex items-center justify-center w-14 h-14 mb-4 rounded-full bg-accent-soft text-accent">
+              <UploadIcon style={{ width: '26px', height: '26px' }} />
+            </span>
+            {selectedFiles.length > 0 ? (
+              <span className="font-semibold text-ink">
+                {selectedFiles.length} file{selectedFiles.length > 1 ? 's' : ''} selected
+              </span>
+            ) : (
+              <span className="text-body">
+                <span className="font-semibold text-accent">Click to upload</span> or drag and drop
+              </span>
+            )}
+            <span className="text-xs mt-2 text-faint">CSV or XLSX, up to 10MB each. Add several months for trend analysis.</span>
+          </label>
+        </div>
 
-          {/* File list */}
-          {selectedFiles.length > 0 && (
-            <div style={{ marginTop: '20px', width: '100%', maxWidth: '500px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {selectedFiles.map((file, index) => (
-                <div
-                  key={`${file.name}-${index}`}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '10px 16px',
-                    borderRadius: '10px',
-                    backgroundColor: 'var(--card-bg, #f8fafc)',
-                    border: '1px solid var(--card-border, #e2e8f0)',
-                    fontSize: '14px',
-                  }}
-                  className="dark:bg-slate-800 dark:border-slate-700"
+        {/* File list */}
+        {selectedFiles.length > 0 && (
+          <ul className="mt-4 flex flex-col gap-2">
+            {selectedFiles.map((file, index) => (
+              <li
+                key={`${file.name}-${index}`}
+                className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg border border-line bg-surface text-sm"
+              >
+                <span className="font-medium text-body truncate">{file.name}</span>
+                <button
+                  onClick={(e) => { e.preventDefault(); removeFile(index); }}
+                  className="text-lg leading-none px-1.5 rounded text-faint hover:text-danger transition-colors"
+                  title="Remove file"
+                  aria-label={`Remove ${file.name}`}
                 >
-                  <span className="text-slate-700 dark:text-slate-300" style={{ fontWeight: '500', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '360px' }}>
-                    {file.name}
-                  </span>
-                  <button
-                    onClick={(e) => { e.preventDefault(); removeFile(index); }}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      cursor: 'pointer',
-                      fontSize: '18px',
-                      lineHeight: '1',
-                      padding: '2px 6px',
-                      borderRadius: '4px',
-                      color: '#94a3b8',
-                      transition: 'color 0.2s ease',
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = '#ef4444'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.color = '#94a3b8'; }}
-                    title="Remove file"
-                  >
-                    ×
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
 
-          {selectedFiles.length > 0 && (
-            <button
-              onClick={handleSubmit}
-              disabled={isLoading}
-              style={{
-                marginTop: '32px',
-                paddingLeft: '32px',
-                paddingRight: '32px',
-                paddingTop: '12px',
-                paddingBottom: '12px',
-                backgroundColor: '#2563eb',
-                color: '#ffffff',
-                fontWeight: '600',
-                borderRadius: '10px',
-                border: 'none',
-                boxShadow: '0 4px 12px rgba(37, 99, 235, 0.15)',
-                cursor: 'pointer',
-                fontSize: '16px',
-                transition: 'all 0.2s ease',
-                opacity: isLoading ? 0.5 : 1
-              }}
-              onMouseEnter={(e) => {
-                if (!isLoading) {
-                  e.currentTarget.style.backgroundColor = '#1d4ed8';
-                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(37, 99, 235, 0.25)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!isLoading) {
-                  e.currentTarget.style.backgroundColor = '#2563eb';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(37, 99, 235, 0.15)';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }
-              }}
-            >
-              Analyze Now
-            </button>
-          )}
+        {selectedFiles.length > 0 && (
+          <button
+            onClick={handleSubmit}
+            disabled={isLoading}
+            className="mt-6 w-full py-3 rounded-xl bg-accent text-accent-contrast font-semibold hover:bg-accent-strong transition-colors disabled:opacity-50"
+          >
+            Analyze Now
+          </button>
+        )}
 
-          {error && <p style={{ marginTop: '16px', fontSize: '14px' }} className="text-red-500 dark:text-red-400">{error}</p>}
-        </>
-      )}
+        {error && <p className="mt-4 text-sm text-danger break-words">{error}</p>}
+      </div>
+
+      <ul className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-muted">
+        <li className="flex items-center gap-2 justify-center"><span className="w-1.5 h-1.5 rounded-full bg-accent" />Spending by category</li>
+        <li className="flex items-center gap-2 justify-center"><span className="w-1.5 h-1.5 rounded-full bg-accent" />Daily, weekly, monthly trends</li>
+        <li className="flex items-center gap-2 justify-center"><span className="w-1.5 h-1.5 rounded-full bg-accent" />Ask follow-up questions</li>
+      </ul>
     </div>
   );
 };

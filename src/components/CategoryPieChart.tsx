@@ -10,20 +10,20 @@ interface CategoryPieChartProps {
   onAskAbout?: (category: string) => void;
 }
 
-const COLORS = ['#00BCD4', '#2196F3', '#3F51B5', '#673AB7', '#9C27B0', '#E91E63', '#FF5722', '#FF9800'];
+const COLORS = ['#0f7a5c', '#e8a33d', '#3b82c4', '#d1495b', '#7b61c9', '#2aa9a1', '#e07b39', '#8a9a5b'];
 
 const CustomTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (
       <div style={{
-        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+        backgroundColor: 'var(--tooltip-bg)',
         padding: '12px 16px',
         borderRadius: '12px',
         boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
         border: 'none'
       }}>
-        <p style={{ margin: 0, fontSize: '16px', fontWeight: '500', color: '#1f2937' }}>
+        <p style={{ margin: 0, fontSize: '16px', fontWeight: '500', color: 'var(--text)' }}>
           {`${data.name}: $${data.value.toFixed(2)}`}
         </p>
       </div>
@@ -112,9 +112,9 @@ const CategoryPieChart: React.FC<CategoryPieChartProps> = ({ data, categorizedTr
           flexDirection: 'column',
           gap: '2px',
           paddingTop: '12px',
-          borderTop: '1px solid #f0f0f0',
+          borderTop: '1px solid var(--border)',
         }}
-        className="dark:border-slate-700"
+        className="border-line"
       >
         {sortedData.map((item, index) => {
           const isExpanded = expandedCategory === item.name;
@@ -138,9 +138,9 @@ const CategoryPieChart: React.FC<CategoryPieChartProps> = ({ data, categorizedTr
                   borderRadius: '8px',
                   cursor: isClickable ? 'pointer' : 'default',
                   transition: 'background-color 0.15s ease',
-                  backgroundColor: isExpanded ? 'rgba(37, 99, 235, 0.06)' : 'transparent',
+                  backgroundColor: isExpanded ? 'color-mix(in srgb, var(--accent) 6%, transparent)' : 'transparent',
                 }}
-                className={`text-slate-600 dark:text-slate-200 ${isClickable ? 'hover:bg-slate-100 dark:hover:bg-slate-700/50' : ''}`}
+                className={`text-body ${isClickable ? 'hover:bg-surface-2' : ''}`}
                 onMouseEnter={(e) => {
                   if (isClickable && !isExpanded) {
                     e.currentTarget.style.backgroundColor = '';
@@ -165,12 +165,12 @@ const CategoryPieChart: React.FC<CategoryPieChartProps> = ({ data, categorizedTr
                 <span style={{ flex: 1 }}>{item.name}</span>
                 <span
                   style={{ fontWeight: '500', minWidth: '80px', textAlign: 'right' }}
-                  className="text-slate-900 dark:text-slate-300"
+                  className="text-ink"
                 >
                   ${item.value.toFixed(2)}
                 </span>
                 {isClickable && (
-                  <span className="text-slate-400 dark:text-slate-500">
+                  <span className="text-faint">
                     <Chevron expanded={isExpanded} />
                   </span>
                 )}
@@ -207,7 +207,7 @@ const CategoryPieChart: React.FC<CategoryPieChartProps> = ({ data, categorizedTr
                         borderRadius: '6px',
                         transition: 'background-color 0.15s ease',
                       }}
-                      className="text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/30"
+                      className="text-muted hover:bg-surface-2"
                     >
                       <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <span
@@ -224,7 +224,7 @@ const CategoryPieChart: React.FC<CategoryPieChartProps> = ({ data, categorizedTr
                       </span>
                       <span
                         style={{ fontWeight: '500', fontVariantNumeric: 'tabular-nums' }}
-                        className="text-slate-700 dark:text-slate-300"
+                        className="text-body"
                       >
                         ${txn.amount.toFixed(2)}
                       </span>
@@ -243,21 +243,21 @@ const CategoryPieChart: React.FC<CategoryPieChartProps> = ({ data, categorizedTr
                         fontWeight: '500',
                         borderRadius: '6px',
                         border: 'none',
-                        backgroundColor: 'rgba(37, 99, 235, 0.08)',
-                        color: '#2563eb',
+                        backgroundColor: 'color-mix(in srgb, var(--accent) 8%, transparent)',
+                        color: 'var(--accent)',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease',
                         alignSelf: 'flex-start',
                       }}
-                      className="hover:bg-blue-100 dark:hover:bg-blue-900/30"
+                      className="hover:bg-accent-soft"
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = 'rgba(37, 99, 235, 0.15)';
+                        e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--accent) 15%, transparent)';
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = 'rgba(37, 99, 235, 0.08)';
+                        e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--accent) 8%, transparent)';
                       }}
                     >
-                      💬 Ask AI about {item.name}
+                      Ask AI about {item.name}
                     </button>
                   )}
                 </div>
